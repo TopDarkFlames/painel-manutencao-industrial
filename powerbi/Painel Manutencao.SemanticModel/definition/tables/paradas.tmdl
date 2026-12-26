@@ -1,0 +1,116 @@
+table paradas
+	lineageTag: 41f97009-51f4-5166-8ecc-f86b31ae02f1
+
+	measure 'Horas Paradas' = SUM(paradas[horas_paradas])
+		formatString: #,0.0
+		lineageTag: c9611aa8-b985-5d08-8b64-3c1246ab2be0
+
+	measure 'Número de Paradas' = COUNTROWS(paradas)
+		formatString: #,0
+		lineageTag: d3a4c1a8-6f63-5816-9e25-1a710b132b6a
+
+	measure 'Falhas' = CALCULATE(COUNTROWS(paradas), paradas[tipo] = "Corretiva")
+		formatString: #,0
+		lineageTag: 7a66f8ad-08d9-5b67-a8e0-c7e6938d0e62
+
+	measure 'MTTR (h)' = CALCULATE(AVERAGE(paradas[horas_paradas]), paradas[tipo] = "Corretiva")
+		formatString: #,0.00
+		lineageTag: ceae04f5-98fe-57d9-88ca-ff90e0dd5bd5
+
+	measure 'Horas Programadas' = COUNTROWS(maquinas) * COUNTROWS(calendario) * 24
+		formatString: #,0
+		lineageTag: 7ba157f8-20a7-5051-a596-c677f2a13bdf
+
+	measure 'MTBF (h)' = DIVIDE([Horas Programadas] - [Horas Paradas], [Falhas])
+		formatString: #,0.0
+		lineageTag: 0b55c285-a67f-5704-858c-1f8eff830dec
+
+	measure 'Disponibilidade' = 1 - DIVIDE([Horas Paradas], [Horas Programadas])
+		formatString: 0.00%
+		lineageTag: 5c5c6207-19df-582e-9ab9-baf86f090f3e
+
+	column id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a50c55f-885a-5610-957a-423e72510314
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column maquina_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e84e7ce-d882-5dfe-913c-ca71c039dbd5
+		summarizeBy: none
+		sourceColumn: maquina_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f654df94-d02b-5698-b985-f1dacd14af2b
+		summarizeBy: none
+		sourceColumn: inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fdcd006a-5af5-5a09-be6d-805e2e5d5291
+		summarizeBy: none
+		sourceColumn: fim
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a2c53c93-526b-5826-b303-967f03f6a106
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tipo
+		dataType: string
+		lineageTag: dc37d2ed-8d55-5a2d-ab05-202e4861c485
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column causa
+		dataType: string
+		lineageTag: ba9f9098-2609-5e61-801f-d0344b5e5687
+		summarizeBy: none
+		sourceColumn: causa
+
+		annotation SummarizationSetBy = Automatic
+
+	column horas_paradas
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ce71b9e6-0a62-5a32-99c4-68516c4c6882
+		summarizeBy: none
+		sourceColumn: horas_paradas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition paradas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents(FonteDados & "paradas.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"id", Int64.Type}, {"maquina_id", Int64.Type}, {"inicio", type datetime}, {"fim", type datetime}, {"data", type date}, {"tipo", type text}, {"causa", type text}, {"horas_paradas", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

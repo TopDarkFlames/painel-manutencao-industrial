@@ -1,0 +1,7 @@
+relationship 83a66ce9-f246-5ec8-b08d-d955b56365a4
+	fromColumn: paradas.maquina_id
+	toColumn: maquinas.id
+
+relationship 7e259d5e-54f0-521a-92bb-7c2e4dbcd2d3
+	fromColumn: paradas.data
+	toColumn: calendario.data

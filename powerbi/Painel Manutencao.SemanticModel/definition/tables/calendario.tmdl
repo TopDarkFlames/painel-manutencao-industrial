@@ -1,0 +1,45 @@
+table calendario
+	lineageTag: 55c03e36-844a-570c-a553-0efd2e0fda22
+
+	column data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f93b45bb-f794-58ae-b54f-6369aaa45de4
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column mes_numero
+		dataType: int64
+		formatString: 0
+		lineageTag: 28534841-2739-5eb7-aa28-9e472971be77
+		summarizeBy: none
+		sourceColumn: mes_numero
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: string
+		lineageTag: 201fbfb0-5fd1-582c-9427-487e92dffd74
+		summarizeBy: none
+		sourceColumn: mes
+		sortByColumn: mes_numero
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendario = m
+		mode: import
+		source =
+				let
+				    Dias = List.Dates(#date(2025, 1, 1), 365, #duration(1, 0, 0, 0)),
+				    Tabela = Table.FromList(Dias, Splitter.SplitByNothing(), {"data"}),
+				    Data = Table.TransformColumnTypes(Tabela, {{"data", type date}}),
+				    MesNumero = Table.AddColumn(Data, "mes_numero", each Date.Month([data]), Int64.Type),
+				    Mes = Table.AddColumn(MesNumero, "mes", each {"jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"}{[mes_numero] - 1}, type text)
+				in
+				    Mes
+
+	annotation PBI_ResultType = Table

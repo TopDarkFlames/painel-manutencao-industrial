@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Painel Manutencao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed9836da-f394-5297-a747-fdbc0225b256"
+  }
+}

@@ -1,0 +1,40 @@
+table maquinas
+	lineageTag: 0ae6983e-6c2b-574a-8da6-c092edb385fa
+
+	column id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 03a4eb2a-4bf8-5f83-8b26-7123d886ae67
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 491e87e0-bf09-5486-befa-de28e4895a36
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column setor
+		dataType: string
+		lineageTag: 71ed0993-5bac-5404-838e-4bb0b6e678b8
+		summarizeBy: none
+		sourceColumn: setor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition maquinas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents(FonteDados & "maquinas.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"id", Int64.Type}, {"nome", type text}, {"setor", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

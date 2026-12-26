@@ -1,0 +1,4 @@
+expression FonteDados = "https://raw.githubusercontent.com/TopDarkFlames/painel-manutencao-industrial/main/dados/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d686c46a-ff62-598e-a548-a1dc7b486dce
+
+	annotation PBI_ResultType = Text

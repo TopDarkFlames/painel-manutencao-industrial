@@ -1,0 +1,11 @@
+id,nome,setor
+1,Ponte Rolante 01,Movimentação
+2,Ponte Rolante 02,Movimentação
+3,Esteira Transportadora,Movimentação
+4,Torno CNC 01,Usinagem
+5,Torno CNC 02,Usinagem
+6,Centro de Usinagem,Usinagem
+7,Prensa Hidráulica,Conformação
+8,Dobradeira,Conformação
+9,Robô de Solda,Soldagem
+10,Compressor de Ar,Utilidades
