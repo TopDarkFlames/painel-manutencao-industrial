@@ -57,6 +57,7 @@ O painel ainda não foi aberto nem conferido no Power BI Desktop. Os passos prev
 2. Clone o repositório em uma pasta de caminho curto, como `C:\projetos`.
 3. Abra `powerbi/Painel Manutencao.pbip` e clique em **Atualizar**. O painel abre vazio até essa etapa.
 4. Se o programa pedir, escolha a credencial **Anônima** e o nível de privacidade **Público**.
+5. Sem nenhum filtro, confira os cartões: 1.155,2 horas paradas, 255 paradas, MTTR de 5,01 h e disponibilidade de 98,68%.
 
 Os dados são lidos dos CSVs deste repositório no GitHub. O endereço fica no parâmetro `FonteDados`.
 
